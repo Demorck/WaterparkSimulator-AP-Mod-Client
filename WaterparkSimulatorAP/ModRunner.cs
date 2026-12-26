@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using WaterparkArchipelago.Archipelago.Inbound;
 
 namespace WaterparkArchipelago;
 
@@ -9,6 +10,6 @@ public class ModRunner : MonoBehaviour
 
     private void Update()
     {
-        
+        ItemsHandler.Drain();
     }
 }

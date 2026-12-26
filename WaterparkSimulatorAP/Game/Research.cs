@@ -18,7 +18,7 @@ public static class Research
         foreach (var other in required)
         {
             
-            var localizedName = Utils.LocalizedName(other.LocalizedNameKey);
+            var localizedName = Utils.TechName(other);
             var techName = Utils.TechResearchLocationName(localizedName);
             var isBought = ApClient.IsLocation(techName)
                 ? ApClient.IsChecked(techName)

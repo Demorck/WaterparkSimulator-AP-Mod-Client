@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
-using WaterparkArchipelago.Archipelago.Inbound;
 
 namespace WaterparkArchipelago.Archipelago;
 
@@ -23,7 +22,6 @@ public static class ApClient
         {
             var host = ModConfig.Host.Value;
             Session = ArchipelagoSessionFactory.CreateSession(host);
-            Session.Items.ItemReceived += ItemsHandler.Drain;
 
             var result = Session.TryConnectAndLogin(Constants.GAME_NAME, ModConfig.Slot.Value,
                 ItemsHandlingFlags.AllItems,

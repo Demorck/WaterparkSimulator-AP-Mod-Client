@@ -9,22 +9,26 @@ namespace WaterparkArchipelago;
 
 public class Storage
 {
-
     public HashSet<long> Checked { get; set; } = new();
+
+    [JsonIgnore] public Dictionary<long, ScoutedItemInfo> ScoutedItemInfo { get; set; } = new();
+
+    public Dictionary<string, int> ActionsCounter { get; set; } = new();
     
-    [JsonIgnore]
-    public Dictionary<long, ScoutedItemInfo> ScoutedItemInfo { get; set; } = new();
-    
-    public Dictionary<string, int> ActionsCounter  { get; set; } = new();
-    
+    public int ItemsHandled { get; set; }
+
 
     private string _path;
-    
+
     public static Storage Load(string path)
     {
-        var state = File.Exists(path) ? JsonSerializer.Deserialize<Storage>(File.ReadAllText(path)) : new Storage();
         var info = Directory.CreateDirectory(Path.Combine(Paths.ConfigPath, "WaterparkArchipelago"));
-        state._path = info.FullName + path;
+        var currentPath = Path.Combine(info.FullName, path);
+        var state = File.Exists(currentPath)
+            ? JsonSerializer.Deserialize<Storage>(File.ReadAllText(currentPath))
+            : new Storage();
+
+        state._path = currentPath;
         return state;
     }
 
@@ -32,7 +36,7 @@ public class Storage
     {
         File.WriteAllText(_path, JsonSerializer.Serialize(this));
     }
-    
+
     public void AddChecked(long checkedId)
     {
         Checked.Add(checkedId);

@@ -27,7 +27,7 @@ public static class ResearchPatches
         __result = false;
         var tech = __instance.ResearchTech;
 
-        var localizedName = Utils.LocalizedName(tech.LocalizedNameKey);
+        var localizedName = Utils.TechName(tech);
         var techName = Utils.TechResearchLocationName(localizedName);
 
         if (!ApClient.IsLocation(techName)) return true;
@@ -56,7 +56,7 @@ public static class ResearchPatches
         
         var tech = __instance.ResearchTech;
         if (tech == null) return;
-        var localizedName = Utils.LocalizedName(tech.LocalizedNameKey);
+        var localizedName = Utils.TechName(tech);
         var techName = Utils.TechResearchLocationName(localizedName);
         
         if (!ApClient.IsLocation(techName)) return;
@@ -83,7 +83,7 @@ public static class ResearchPatches
         if (!ApClient.IsConnected) return;
         var tech = __instance.ResearchTech;
 
-        var localizedName = Utils.LocalizedName(tech.LocalizedNameKey);
+        var localizedName = Utils.TechName(tech);
         var techName = Utils.TechResearchLocationName(localizedName);
         var id = ApClient.LocationNameToAPId(techName);
         if (id < 0) return;
