@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <AssemblyName>WaterparkArchipelago</AssemblyName>
+        <RootNamespace>WaterparkArchipelago</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <Profile>$(AppData)\r2modmanPlus-local\WaterparkSimulator\profiles\Archipelago</Profile>
+        <Core>$(Profile)\BepInEx\core</Core>
+        <Interop>$(Profile)\BepInEx\interop</Interop>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <EmbeddedResource Include="Assets\item.png" LogicalName="item.png" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <Reference Include="$(Core)\BepInEx.Core.dll" Private="false" />
+        <Reference Include="$(Core)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+        <Reference Include="$(Core)\0Harmony.dll" Private="false" />
+        <Reference Include="$(Core)\Il2CppInterop.Runtime.dll" Private="false" />
+        <Reference Include="$(Interop)\UnityEngine.UI.dll" Private="false" />
+        <Reference Include="$(Interop)\Il2Cppmscorlib.dll" Private="false" />
+        <Reference Include="$(Interop)\ScriptableObject-Architecture.dll" Private="false" />
+        <Reference Include="$(Interop)\Assembly-CSharp.dll" Private="false" />
+        <Reference Include="$(Interop)\Assembly-CSharp-firstpass.dll" Private="false" />
+        <Reference Include="$(Interop)\UnityEngine.CoreModule.dll" Private="false" />
+        <Reference Include="$(Interop)\UnityEngine.IMGUIModule.dll" Private="false" />
+        <Reference Include="$(Interop)\Unity.Netcode.Runtime.dll" Private="false" />
+        <Reference Include="$(Interop)\UnityEngine.ImageConversionModule.dll" Private="false" />
+        <Reference Include="$(Interop)\Unity.TextMeshPro.dll" Private="false" />
+    </ItemGroup>
+
+    <Target Name="Deploy" AfterTargets="Build">
+        <ItemGroup>
+            <ModFiles Include="$(TargetPath);$(TargetDir)Archipelago.MultiClient.Net.dll;$(TargetDir)Newtonsoft.Json.dll" />
+        </ItemGroup>
+        <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(Profile)\BepInEx\plugins\WaterparkArchipelago" />
+    </Target>
+
+    
+</Project>

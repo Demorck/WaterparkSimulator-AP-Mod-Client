@@ -1,0 +1,66 @@
+﻿ActionCompletedEvent
+    - Tickets:
+        - Set Age (Senior, Adult, Teen)
+        - Remove time
+        - Add time
+        - Toggle slide pass
+        - Print ticket
+        - Take ticket
+        - Sell ticket
+    - Flyer:
+        - Take flyer
+        - Print flyer
+        - Promote park
+        
+    - Close water plug
+    - Take medkit injector
+    - Heal visitor
+    - Build (research points) V
+    - ResearchedShowers_0 (and every research)
+    - Research Table (when interacting with table)
+    - ThrowFullTrashBagIntoDumpster
+    - Clean trash (trash into trash bag) V
+    - Take trash bag
+    - Destroy Trash (with hammer)
+    - Destroy Building (with hammer)
+    - Hit visitor
+    - Slide
+    - Sleep
+    - Ring
+    - PushedTicketCheater
+    
+    - Visitors:
+        - VisitorSlid
+        
+        
+    - Events:
+        - Pickup Candy
+        
+        
+Chose dans les logs automatiques:
+"""
+[Message:     Unity] [Mission] Exit Mission 'ParkRating1' Stage 0
+[Message:     Unity] [Mission] Enter Mission 'ParkRating1' Stage 1
+[Warning:     Unity] [Mission] Can't begin mission WellnessMission1. Requires prestige 3, current prestige is 1.
+[Warning:     Unity] [Mission] Can't begin mission WellnessMission1. Requires prestige 3, current prestige is 1.
+[Message:     Unity] [Mission] Exit Mission 'ParkRating1' Stage 1
+[Message:     Unity] [Mission] Enter Mission 'ParkRating1_5' Stage 0
+"""
+
+
+"""
+[Message:     Unity] Sent analytics event: OnDailyReportAnalyticsEvent with parameters: DayNumber: 1, CurrentMoney: 1257, MoneyTotal: 730, DailyProfits: 730, DailyNetIncome: 277, ParkPrestige: 0,5, ResearchPointsCurrent: 2, ResearchPointsEver: 4, PlayersAmount: 1, GameDifficulty: 2, SaveSlotName: APTEst
+[Message:     Unity] Attraction usage:
+Lounges: 4 buildings, 37 uses combined, 9,25 uses/building
+Pools: 1 buildings, 28 uses combined, 28,00 uses/building
+Diving boards: 1 buildings, 23 uses combined, 23,00 uses/building
+Showers: 2 buildings, 22 uses combined, 11,00 uses/building
+Slides: 1 buildings, 20 uses combined, 20,00 uses/building
+Toilets: 1 buildings, 5 uses combined, 5,00 uses/building
+Trash bins: 1 buildings, 0 uses combined, 0,00 uses/building
+Total: 11 buildings, 135 uses, 12,27 uses/building
+[Message:     Unity] [SaveSystem] Saving...
+[Message:     Unity] [SaveSystem] Collating all system's save data...
+[Message:     Unity] [MafiaLoanSystem] Saved data: State: None, LoanAmount: 0, RepaymentAmount: 0, DueDay: 0, LastCompletionDay: 0
+[Message:     Unity] [Save] Round-trip encryption succeeded!
+"""
